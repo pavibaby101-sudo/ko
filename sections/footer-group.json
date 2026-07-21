@@ -1,0 +1,45 @@
+{
+  "type": "luxury-footer",
+  "name": "Footer",
+  "sections": {
+    "footer_main": {
+      "type": "luxury-footer",
+      "blocks": {
+        "collections_menu": {
+          "type": "menu",
+          "settings": {
+            "heading": "COLLECTIONS"
+          }
+        },
+        "shop_menu": {
+          "type": "menu",
+          "settings": {
+            "heading": "SHOP"
+          }
+        },
+        "support_menu": {
+          "type": "menu",
+          "settings": {
+            "heading": "SUPPORT"
+          }
+        },
+        "company_text": {
+          "type": "text",
+          "settings": {
+            "heading": "COMPANY",
+            "text": "<p>Premium streetwear for the modern individual. Crafted with excellence, designed for the culture.</p>",
+            "show_social": true
+          }
+        }
+      },
+      "block_order": ["collections_menu", "shop_menu", "support_menu", "company_text"],
+      "name": "Footer",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding-block-start": 60,
+        "padding-block-end": 30
+      }
+    }
+  },
+  "order": ["footer_main"]
+}

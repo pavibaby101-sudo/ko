@@ -1,0 +1,323 @@
+
+<div class="luxury-footer color-{{ section.settings.color_scheme }}">
+  <div class="section--full-width">
+    <div class="page-width">
+      <div class="luxury-footer__grid">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'menu' -%}
+              <div class="luxury-footer__column" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="luxury-footer__heading">{{ block.settings.heading }}</h3>
+                {%- endif -%}
+                {%- if block.settings.menu != blank -%}
+                  <ul class="luxury-footer__list">
+                    {%- for link in block.settings.menu.links -%}
+                      <li>
+                        <a href="{{ link.url }}" class="luxury-footer__link">{{ link.title }}</a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+
+            {%- when 'text' -%}
+              <div class="luxury-footer__column" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="luxury-footer__heading">{{ block.settings.heading }}</h3>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="luxury-footer__text">{{ block.settings.text }}</div>
+                {%- endif -%}
+                {%- if block.settings.show_social -%}
+                  <div class="luxury-footer__social">
+                    {%- if settings.social_instagram_link != blank -%}
+                      <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                      </a>
+                    {%- endif -%}
+                    {%- if settings.social_twitter_link != blank -%}
+                      <a href="{{ settings.social_twitter_link }}" target="_blank" rel="noopener" aria-label="Twitter">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                          <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                        </svg>
+                      </a>
+                    {%- endif -%}
+                    {%- if settings.social_tiktok_link != blank -%}
+                      <a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener" aria-label="TikTok">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                        </svg>
+                      </a>
+                    {%- endif -%}
+                    {%- if settings.social_facebook_link != blank -%}
+                      <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener" aria-label="Facebook">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="luxury-footer__bottom">
+        <div class="luxury-footer__copyright">
+          &copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. All rights reserved.
+        </div>
+        <div class="luxury-footer__payment">
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag: class: 'luxury-footer__payment-icon' }}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .luxury-footer {
+    background: #000000;
+    border-top: 1px solid #222222;
+    padding: 6rem 0 3rem;
+  }
+
+  .luxury-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4rem;
+  }
+
+  @media screen and (max-width: 989px) {
+    .luxury-footer__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .luxury-footer__grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .luxury-footer__heading {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin-bottom: 2rem;
+  }
+
+  .luxury-footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .luxury-footer__list li {
+    margin-bottom: 0.75rem;
+  }
+
+  .luxury-footer__link {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    color: #A0A0A0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .luxury-footer__link:hover {
+    color: #FFFFFF;
+  }
+
+  .luxury-footer__text {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: #A0A0A0;
+    margin-bottom: 1.5rem;
+  }
+
+  .luxury-footer__social {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .luxury-footer__social a {
+    color: #A0A0A0;
+    transition: color 0.3s ease;
+  }
+
+  .luxury-footer__social a:hover {
+    color: #FFFFFF;
+  }
+
+  .luxury-footer__bottom {
+    border-top: 1px solid #222222;
+    padding-top: 2rem;
+    margin-top: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @media screen and (max-width: 749px) {
+    .luxury-footer__bottom {
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: center;
+    }
+  }
+
+  .luxury-footer__copyright {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: #A0A0A0;
+    letter-spacing: 0.05em;
+  }
+
+  .luxury-footer__payment {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .luxury-footer__payment-icon {
+    width: 38px;
+    height: 24px;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+  }
+
+  .luxury-footer__payment-icon:hover {
+    opacity: 1;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Luxury Footer",
+  "class": "section-wrapper",
+  "tag": "footer",
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "COLLECTIONS"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "COMPANY"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Premium streetwear for the modern individual.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_social",
+          "label": "Show social links",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 30
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Footer",
+      "blocks": [
+        {
+          "type": "menu",
+          "settings": {
+            "heading": "COLLECTIONS"
+          }
+        },
+        {
+          "type": "menu",
+          "settings": {
+            "heading": "SHOP"
+          }
+        },
+        {
+          "type": "menu",
+          "settings": {
+            "heading": "SUPPORT"
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "heading": "COMPANY",
+            "show_social": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,216 @@
+
+{% liquid
+  assign collection = section.settings.collection
+  assign products_to_show = section.settings.products_to_show
+  assign columns_desktop = section.settings.columns_desktop
+%}
+
+<div
+  class="luxury-bestsellers color-{{ section.settings.color_scheme }}"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="section--full-width">
+    <div class="page-width">
+      {%- if section.settings.subheading != blank -%}
+        <p class="luxury-bestsellers__subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="luxury-bestsellers__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      <div class="luxury-bestsellers__carousel" data-columns="{{ columns_desktop }}">
+        {%- if collection != blank -%}
+          {%- for product in collection.products limit: products_to_show -%}
+            <div class="luxury-bestsellers__item">
+              {%- render 'luxury-product-card', product: product -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..products_to_show) -%}
+            <div class="luxury-bestsellers__item">
+              {%- render 'luxury-product-card' -%}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_view_all and collection != blank -%}
+        <div class="luxury-bestsellers__footer">
+          <a href="{{ collection.url }}" class="luxury-bestsellers__view-all">
+            VIEW ALL PRODUCTS
+            <span class="luxury-bestsellers__arrow">→</span>
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .luxury-bestsellers {
+    background: var(--color-background);
+  }
+
+  .luxury-bestsellers__subheading {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #A0A0A0;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .luxury-bestsellers__heading {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-align: center;
+    margin-bottom: 4rem;
+    line-height: 1.1;
+  }
+
+  .luxury-bestsellers__carousel {
+    display: grid;
+    grid-template-columns: repeat(var(--columns-desktop, 4), 1fr);
+    gap: 4px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .luxury-bestsellers__carousel {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .luxury-bestsellers__carousel {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+    }
+  }
+
+  .luxury-bestsellers__item {
+    min-width: 0;
+  }
+
+  .luxury-bestsellers__footer {
+    text-align: center;
+    margin-top: 4rem;
+  }
+
+  .luxury-bestsellers__view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .luxury-bestsellers__view-all:hover {
+    opacity: 0.7;
+  }
+
+  .luxury-bestsellers__arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .luxury-bestsellers__view-all:hover .luxury-bestsellers__arrow {
+    transform: translateX(4px);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Luxury Bestsellers",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "TRENDING NOW"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BEST SELLERS"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns (Desktop)",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view all button",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Bestsellers"
+    }
+  ]
+}
+{% endschema %}

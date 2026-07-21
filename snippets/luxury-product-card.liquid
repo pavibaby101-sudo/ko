@@ -1,0 +1,268 @@
+
+{%- liquid
+  assign onboarding = false
+  if product.id == empty or product == blank
+    assign onboarding = true
+  endif
+-%}
+
+<product-card class="luxury-product-card" data-product-id="{{ product.id }}">
+  <a
+    href="{{ product.url | default: '#' }}"
+    class="luxury-product-card__link"
+  >
+    <span class="visually-hidden">{{ product.title | default: 'Product' }}</span>
+  </a>
+
+  <div class="luxury-product-card__content">
+    <div class="luxury-product-card__gallery">
+      {%- unless onboarding -%}
+        {%- if product.featured_media -%}
+          <img
+            src="{{ product.featured_media | image_url: width: 600 }}"
+            alt="{{ product.featured_media.alt | escape }}"
+            class="luxury-product-card__image"
+            loading="lazy"
+            width="{{ product.featured_media.width }}"
+            height="{{ product.featured_media.height }}"
+          >
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'luxury-product-card__image placeholder' }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'luxury-product-card__image placeholder' }}
+      {%- endunless -%}
+
+      {%- unless onboarding -%}
+        {%- if product.available == false -%}
+          <span class="luxury-product-card__badge sold-out">SOLD OUT</span>
+        {%- elsif product.compare_at_price > product.price and product.available -%}
+          <span class="luxury-product-card__badge sale">SALE</span>
+        {%- endif -%}
+
+        {%- if product.tags contains 'new' -%}
+          <span class="luxury-product-card__badge new">NEW</span>
+        {%- endif -%}
+      {%- endunless -%}
+
+      {%- unless onboarding -%}
+        {%- if product.available -%}
+          <button
+            type="button"
+            class="luxury-product-card__quick-add"
+            data-product-url="{{ product.url }}"
+            aria-label="Quick add {{ product.title }}"
+          >
+            QUICK ADD
+          </button>
+        {%- endif -%}
+      {%- endunless -%}
+    </div>
+
+    <div class="luxury-product-card__info">
+      <h3 class="luxury-product-card__title">
+        {{ product.title | default: 'Product Title' }}
+      </h3>
+
+      <div class="luxury-product-card__price">
+        {%- unless onboarding -%}
+          {%- if product.compare_at_price > product.price -%}
+            <span class="luxury-product-card__price--compare">
+              {{ product.compare_at_price | money }}
+            </span>
+            <span class="luxury-product-card__price--sale">
+              {{ product.price | money }}
+            </span>
+          {%- else -%}
+            <span class="luxury-product-card__price--regular">
+              {{ product.price | money }}
+            </span>
+          {%- endif -%}
+        {%- else -%}
+          <span class="luxury-product-card__price--regular">$99.00</span>
+        {%- endunless -%}
+      </div>
+
+      {%- unless onboarding -%}
+        {%- if product.variants.size > 1 -%}
+          <div class="luxury-product-card__colors">
+            {%- for option in product.options_with_values -%}
+              {%- if option.name == 'Color' or option.name == 'Colour' -%}
+                {%- for value in option.values -%}
+                  <span
+                    class="luxury-product-card__swatch"
+                    style="background-color: {{ value | replace: ' ', '' | downcase }};"
+                    title="{{ value }}"
+                  ></span>
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- endunless -%}
+    </div>
+  </div>
+</product-card>
+
+{% stylesheet %}
+  .luxury-product-card {
+    display: block;
+    background: #111111;
+    border: 1px solid #222222;
+    border-radius: 0;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+  }
+
+  .luxury-product-card:hover {
+    border-color: #333333;
+  }
+
+  .luxury-product-card__link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .luxury-product-card__content {
+    position: relative;
+  }
+
+  .luxury-product-card__gallery {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: #111111;
+  }
+
+  .luxury-product-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .luxury-product-card:hover .luxury-product-card__image {
+    transform: scale(1.05);
+  }
+
+  .luxury-product-card__badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    z-index: 2;
+  }
+
+  .luxury-product-card__badge.sale {
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  .luxury-product-card__badge.new {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid #FFFFFF;
+    top: auto;
+    bottom: 1rem;
+    left: 1rem;
+  }
+
+  .luxury-product-card__badge.sold-out {
+    background: #333333;
+    color: #FFFFFF;
+  }
+
+  .luxury-product-card__quick-add {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    color: #000000;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1rem;
+    border: none;
+    cursor: pointer;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 2;
+  }
+
+  .luxury-product-card:hover .luxury-product-card__quick-add {
+    transform: translateY(0);
+  }
+
+  .luxury-product-card__quick-add:hover {
+    background: #E0E0E0;
+  }
+
+  .luxury-product-card__info {
+    padding: 1.25rem;
+  }
+
+  .luxury-product-card__title {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+    margin: 0 0 0.5rem 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .luxury-product-card__price {
+    display: flex;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+  }
+
+  .luxury-product-card__price--regular {
+    color: #A0A0A0;
+  }
+
+  .luxury-product-card__price--compare {
+    color: #666666;
+    text-decoration: line-through;
+  }
+
+  .luxury-product-card__price--sale {
+    color: #FFFFFF;
+  }
+
+  .luxury-product-card__colors {
+    display: flex;
+    gap: 0.375rem;
+    margin-top: 0.75rem;
+  }
+
+  .luxury-product-card__swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid #333333;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+
+  .luxury-product-card__swatch:hover {
+    border-color: #FFFFFF;
+  }
+
+  .placeholder {
+    fill: #333333;
+  }
+{% endstylesheet %}

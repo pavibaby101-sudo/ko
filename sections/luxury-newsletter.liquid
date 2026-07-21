@@ -1,0 +1,187 @@
+
+<div
+  class="luxury-newsletter color-{{ section.settings.color_scheme }}"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="section--full-width">
+    <div class="page-width">
+      <div class="luxury-newsletter__content">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="luxury-newsletter__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="luxury-newsletter__subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+
+        {%- form 'customer', id: 'LuxuryNewsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="luxury-newsletter__form">
+            <input
+              type="email"
+              name="contact[email]"
+              class="luxury-newsletter__input"
+              placeholder="ENTER YOUR EMAIL"
+              autocomplete="email"
+              required
+            >
+            <button type="submit" class="luxury-newsletter__button">
+              SUBSCRIBE
+            </button>
+          </div>
+        {%- endform -%}
+
+        {%- if section.settings.privacy_text != blank -%}
+          <p class="luxury-newsletter__privacy">{{ section.settings.privacy_text }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .luxury-newsletter {
+    background: #111111;
+    border-top: 1px solid #222222;
+    border-bottom: 1px solid #222222;
+  }
+
+  .luxury-newsletter__content {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .luxury-newsletter__heading {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .luxury-newsletter__subheading {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: #A0A0A0;
+    margin-bottom: 3rem;
+  }
+
+  .luxury-newsletter__form {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid #222222;
+  }
+
+  .luxury-newsletter__input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 1.25rem 0;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+
+  .luxury-newsletter__input::placeholder {
+    color: #A0A0A0;
+  }
+
+  .luxury-newsletter__input:focus {
+    outline: none;
+  }
+
+  .luxury-newsletter__button {
+    background: transparent;
+    border: none;
+    border-left: 1px solid #222222;
+    padding: 1.25rem 2rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .luxury-newsletter__button:hover {
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  .luxury-newsletter__privacy {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    color: #A0A0A0;
+    margin-top: 1.5rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Luxury Newsletter",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "JOIN THE CLUB"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subscribe for exclusive access to new drops, promotions, and more."
+    },
+    {
+      "type": "text",
+      "id": "privacy_text",
+      "label": "Privacy text",
+      "default": "We respect your privacy. Unsubscribe at any time."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Newsletter"
+    }
+  ]
+}
+{% endschema %}

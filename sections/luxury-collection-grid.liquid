@@ -1,0 +1,287 @@
+
+{% liquid
+  assign collections_to_show = section.settings.collections
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_mobile = section.settings.columns_mobile
+  assign show_border = section.settings.show_border
+  assign show_arrow = section.settings.show_arrow
+%}
+
+<div
+  class="luxury-collection-grid color-{{ section.settings.color_scheme }}"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="section--full-width">
+    <div class="page-width">
+      {%- if section.settings.subheading != blank -%}
+        <p class="luxury-collection-grid__subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="luxury-collection-grid__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      <div
+        class="luxury-collection-grid__grid"
+        style="--columns-desktop: {{ columns_desktop }}; --columns-mobile: {{ columns_mobile }};"
+      >
+        {%- for collection in collections_to_show limit: columns_desktop -%}
+          <a
+            href="{{ collection.url }}"
+            class="luxury-collection-grid__item {% if show_border %}has-border{% endif %}"
+          >
+            <div class="luxury-collection-grid__image-wrapper">
+              {%- if collection.image != blank -%}
+                <img
+                  src="{{ collection.image | image_url: width: 800 }}"
+                  alt="{{ collection.image.alt | escape }}"
+                  class="luxury-collection-grid__image"
+                  loading="lazy"
+                  width="{{ collection.image.width }}"
+                  height="{{ collection.image.height }}"
+                >
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag: 'luxury-collection-grid__image placeholder' }}
+              {%- endif -%}
+              <div class="luxury-collection-grid__overlay"></div>
+              {%- if show_arrow -%}
+                <span class="luxury-collection-grid__arrow">→</span>
+              {%- endif -%}
+            </div>
+            <div class="luxury-collection-grid__content">
+              <h3 class="luxury-collection-grid__title">{{ collection.title }}</h3>
+            </div>
+          </a>
+        {%- else -%}
+          {%- for i in (1..columns_desktop) -%}
+            <a
+              href="#"
+              class="luxury-collection-grid__item {% if show_border %}has-border{% endif %}"
+            >
+              <div class="luxury-collection-grid__image-wrapper">
+                {{ 'collection-1' | placeholder_svg_tag: 'luxury-collection-grid__image placeholder' }}
+                <div class="luxury-collection-grid__overlay"></div>
+                {%- if show_arrow -%}
+                  <span class="luxury-collection-grid__arrow">→</span>
+                {%- endif -%}
+              </div>
+              <div class="luxury-collection-grid__content">
+                <h3 class="luxury-collection-grid__title">Collection {{ forloop.index }}</h3>
+              </div>
+            </a>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .luxury-collection-grid {
+    background: var(--color-background);
+  }
+
+  .luxury-collection-grid__subheading {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-foreground-muted);
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .luxury-collection-grid__heading {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-foreground-heading);
+    text-align: center;
+    margin-bottom: 4rem;
+    line-height: 1.1;
+  }
+
+  .luxury-collection-grid__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns-desktop, 4), 1fr);
+    gap: 4px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .luxury-collection-grid__grid {
+      grid-template-columns: repeat(var(--columns-mobile, 2), 1fr);
+      gap: 4px;
+    }
+  }
+
+  .luxury-collection-grid__item {
+    position: relative;
+    overflow: hidden;
+    background: #111111;
+    display: block;
+    text-decoration: none;
+  }
+
+  .luxury-collection-grid__item.has-border {
+    border: 1px solid #222222;
+  }
+
+  .luxury-collection-grid__image-wrapper {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+
+  .luxury-collection-grid__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .luxury-collection-grid__item:hover .luxury-collection-grid__image {
+    transform: scale(1.08);
+  }
+
+  .luxury-collection-grid__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .luxury-collection-grid__item:hover .luxury-collection-grid__overlay {
+    opacity: 1;
+  }
+
+  .luxury-collection-grid__arrow {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    color: white;
+    font-size: 1.5rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .luxury-collection-grid__item:hover .luxury-collection-grid__arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .luxury-collection-grid__content {
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .luxury-collection-grid__title {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-foreground);
+    margin: 0;
+  }
+
+  .luxury-collection-grid__item:hover .luxury-collection-grid__title {
+    color: white;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Luxury Collection Grid",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our Collections"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "SHOP BY CATEGORY"
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Collections",
+      "limit": 8
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns (Desktop)",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns (Mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrow",
+      "label": "Show arrow on hover",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Collection Grid"
+    }
+  ]
+}
+{% endschema %}

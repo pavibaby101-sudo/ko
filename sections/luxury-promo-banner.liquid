@@ -1,0 +1,242 @@
+
+{% liquid
+  assign image = section.settings.image
+  assign heading = section.settings.heading
+  assign subheading = section.settings.subheading
+  assign button_label = section.settings.button_label
+  assign button_link = section.settings.button_link
+  assign text_position = section.settings.text_position
+%}
+
+<div
+  class="luxury-promotional-banner color-{{ section.settings.color_scheme }}"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="section--full-width">
+    <div class="luxury-promotional-banner__grid" style="--text-position: {{ text_position }};">
+      <div class="luxury-promotional-banner__media">
+        {%- if image != blank -%}
+          <img
+            src="{{ image | image_url: width: 1600 }}"
+            alt="{{ image.alt | escape }}"
+            class="luxury-promotional-banner__image"
+            loading="lazy"
+            width="{{ image.width }}"
+            height="{{ image.height }}"
+          >
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'luxury-promotional-banner__image placeholder' }}
+        {%- endif -%}
+      </div>
+      <div class="luxury-promotional-banner__content">
+        {%- if subheading != blank -%}
+          <p class="luxury-promotional-banner__subheading">{{ subheading }}</p>
+        {%- endif -%}
+        {%- if heading != blank -%}
+          <h2 class="luxury-promotional-banner__heading">{{ heading }}</h2>
+        {%- endif -%}
+        {%- if button_label != blank -%}
+          <a href="{{ button_link }}" class="luxury-promotional-banner__button button-secondary">
+            {{ button_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .luxury-promotional-banner {
+    background: var(--color-background);
+  }
+
+  .luxury-promotional-banner__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  .luxury-promotional-banner__grid[style*="--text-position: right"] {
+    direction: rtl;
+  }
+
+  .luxury-promotional-banner__grid[style*="--text-position: right"] > * {
+    direction: ltr;
+  }
+
+  .luxury-promotional-banner__media {
+    position: relative;
+    overflow: hidden;
+    background: #111111;
+  }
+
+  .luxury-promotional-banner__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .luxury-promotional-banner:hover .luxury-promotional-banner__image {
+    transform: scale(1.03);
+  }
+
+  .luxury-promotional-banner__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem;
+    background: #111111;
+  }
+
+  .luxury-promotional-banner__subheading {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #A0A0A0;
+    margin-bottom: 1.5rem;
+  }
+
+  .luxury-promotional-banner__heading {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin-bottom: 2rem;
+    line-height: 1.1;
+  }
+
+  .luxury-promotional-banner__button {
+    display: inline-block;
+    width: fit-content;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1.25rem 3rem;
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid #FFFFFF;
+    border-radius: 0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .luxury-promotional-banner__button:hover {
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  @media screen and (max-width: 749px) {
+    .luxury-promotional-banner__grid {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .luxury-promotional-banner__grid[style*="--text-position: right"] {
+      direction: ltr;
+    }
+
+    .luxury-promotional-banner__media {
+      aspect-ratio: 16/9;
+    }
+
+    .luxury-promotional-banner__content {
+      padding: 3rem 2rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Luxury Promo Banner",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "LIMITED TIME OFFER"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BUY 2 GET 20% OFF"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Promo Banner"
+    }
+  ]
+}
+{% endschema %}
